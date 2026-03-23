@@ -114,7 +114,7 @@
   }
 
   html {
-    @apply dark; /* Force dark mode */
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
