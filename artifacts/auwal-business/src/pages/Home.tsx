@@ -29,15 +29,15 @@ function StatsBar() {
   ];
 
   return (
-    <div className="border-y border-white/5 bg-background/30 backdrop-blur-md py-8">
+    <div className="border-y border-white/5 bg-background/30 backdrop-blur-md py-6 md:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x-0 md:divide-x divide-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {stats.map((stat, idx) => (
-            <div key={idx} className="text-center px-4">
-              <div className="text-3xl md:text-4xl font-display font-bold text-glow mb-1">
+            <div key={idx} className="text-center px-2 md:px-4">
+              <div className="text-2xl md:text-4xl font-display font-bold text-glow mb-1">
                 {stat.value}
               </div>
-              <div className="text-sm text-muted-foreground font-mono uppercase tracking-wider">
+              <div className="text-xs md:text-sm text-muted-foreground font-mono uppercase tracking-wider">
                 {stat.label}
               </div>
             </div>
@@ -50,31 +50,31 @@ function StatsBar() {
 
 function AboutSection() {
   return (
-    <section id="about" className="py-24 relative">
+    <section id="about" className="py-16 md:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
           
-          <div className="relative">
+          <div className="relative max-w-sm mx-auto lg:max-w-none">
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-3xl blur-2xl transform -rotate-3"></div>
-            <div className="relative glass-panel rounded-3xl p-2 aspect-square flex items-center justify-center overflow-hidden border border-primary/20">
+            <div className="relative glass-panel rounded-3xl p-2 aspect-[4/3] lg:aspect-square flex items-center justify-center overflow-hidden border border-primary/20">
               <img 
                 src={`${import.meta.env.BASE_URL}images/avatar.png`} 
                 alt="Auwal - Lead Developer" 
                 className="w-full h-full object-cover rounded-2xl"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
-              <div className="absolute bottom-6 left-6 right-6">
-                <Badge variant="glow" className="mb-2">Lead AI Engineer</Badge>
-                <h3 className="text-2xl font-bold font-display">The Mind Behind The Machine</h3>
+              <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6">
+                <Badge variant="glow" className="mb-2 text-xs">Lead AI Engineer</Badge>
+                <h3 className="text-lg md:text-2xl font-bold font-display">The Mind Behind The Machine</h3>
               </div>
             </div>
           </div>
 
           <div>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 md:mb-6">
               Engineering <span className="text-gradient">Digital Dominance</span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-base md:text-lg text-muted-foreground mb-6 md:mb-8 leading-relaxed">
               "I build intelligent websites, powerful dashboards, and AI-driven systems tailored for businesses ready to compete in the modern economy. Every project is engineered for performance, designed for conversion, and built to scale."
             </p>
 
@@ -158,20 +158,20 @@ function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-24 bg-card/20 border-y border-white/5 relative z-10">
+    <section id="services" className="py-16 md:py-24 bg-card/20 border-y border-white/5 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="glow" className="mb-4">Capabilities</Badge>
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">What We Build</h2>
-          <p className="text-muted-foreground text-lg">We don't just write code; we engineer solutions that solve complex business problems and drive growth.</p>
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+          <Badge variant="glow" className="mb-3 md:mb-4">Capabilities</Badge>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-3 md:mb-4">What We Build</h2>
+          <p className="text-muted-foreground text-sm md:text-lg">We don't just write code; we engineer solutions that solve complex business problems and drive growth.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {services.map((srv, idx) => (
             <motion.div
               key={idx}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-panel p-8 rounded-2xl group cursor-pointer relative overflow-hidden"
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="glass-panel p-5 md:p-8 rounded-2xl group cursor-pointer relative overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
               
@@ -217,20 +217,20 @@ function PortfolioSection() {
   const filtered = filter === "All" ? projects : projects.filter(p => p.cat === filter);
 
   return (
-    <section id="portfolio" className="py-24 relative z-10">
+    <section id="portfolio" className="py-16 md:py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-6 mb-8 md:mb-12">
           <div>
-            <Badge variant="glow" className="mb-4">Proof of Work</Badge>
-            <h2 className="text-4xl md:text-5xl font-display font-bold">Featured Projects</h2>
+            <Badge variant="glow" className="mb-3 md:mb-4">Proof of Work</Badge>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">Featured Projects</h2>
           </div>
           
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-1 max-w-full scrollbar-hide">
             {filters.map(f => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap ${
                   filter === f 
                     ? "bg-primary text-background shadow-[0_0_15px_rgba(0,255,204,0.4)]" 
                     : "bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 border border-white/5"
@@ -342,15 +342,14 @@ function RequestFormSection() {
   };
 
   return (
-    <section id="form" className="py-24 bg-card/40 border-y border-white/5 relative z-10 overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <section id="form" className="py-16 md:py-24 bg-card/40 border-y border-white/5 relative z-10 overflow-hidden">
+      <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-secondary/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none"></div>
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center mb-12">
-          <Badge variant="glow" className="mb-4">Start Your Project</Badge>
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">Let's Build Something <span className="text-primary">Incredible</span></h2>
-          <p className="text-muted-foreground text-lg">Use our smart request form to get an instant AI-generated project proposal and timeline estimate.</p>
+        <div className="text-center mb-8 md:mb-12">
+          <Badge variant="glow" className="mb-3 md:mb-4">Start Your Project</Badge>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-3 md:mb-4">Let's Build Something <span className="text-primary">Incredible</span></h2>
+          <p className="text-muted-foreground text-sm md:text-lg">Use our smart request form to get an instant AI-generated project proposal and timeline estimate.</p>
         </div>
 
         <div className="glass-panel p-6 md:p-10 rounded-3xl relative">

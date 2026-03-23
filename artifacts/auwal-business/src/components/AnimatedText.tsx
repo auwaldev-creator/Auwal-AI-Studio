@@ -3,17 +3,17 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function StaggeredText({ text, className }: { text: string, className?: string }) {
-  const letters = Array.from(text);
+  const words = text.split(" ");
 
   const container = {
     hidden: { opacity: 0 },
     visible: (i = 1) => ({
       opacity: 1,
-      transition: { staggerChildren: 0.05, delayChildren: 0.04 * i },
+      transition: { staggerChildren: 0.06, delayChildren: 0.04 * i },
     }),
   };
 
-  const child = {
+  const wordVariant = {
     visible: {
       opacity: 1,
       y: 0,
@@ -28,14 +28,14 @@ export function StaggeredText({ text, className }: { text: string, className?: s
 
   return (
     <motion.div
-      className={cn("flex flex-wrap overflow-hidden", className)}
+      className={cn("flex flex-wrap gap-x-3 md:gap-x-4 overflow-hidden", className)}
       variants={container}
       initial="hidden"
       animate="visible"
     >
-      {letters.map((letter, index) => (
-        <motion.span variants={child} key={index}>
-          {letter === " " ? "\u00A0" : letter}
+      {words.map((word, index) => (
+        <motion.span variants={wordVariant} key={index} className="whitespace-nowrap">
+          {word}
         </motion.span>
       ))}
     </motion.div>
@@ -55,7 +55,7 @@ export function TypewriterText({ phrases, className }: { phrases: string[], clas
       if (!isDeleting) {
         setText(currentPhrase.substring(0, text.length + 1));
         if (text.length === currentPhrase.length) {
-          setTimeout(() => setIsDeleting(true), 2000); // Pause at end
+          setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
         setText(currentPhrase.substring(0, text.length - 1));
