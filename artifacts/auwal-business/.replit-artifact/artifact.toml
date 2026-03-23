@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Auwal Business Portfolio"
+version = "1.0.0"
+id = "artifacts/auwal-business"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24024
+
+[services.development]
+run = "pnpm --filter @workspace/auwal-business run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/auwal-business", "run", "build" ]
+publicDir = "artifacts/auwal-business/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24024"
+BASE_PATH = "/"

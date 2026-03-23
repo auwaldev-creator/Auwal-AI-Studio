@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For page transitions, scroll animations, and fluid UI interactions"
+  "recharts": "For the admin dashboard analytics charts"
+  "react-hook-form": "For robust form state management in the request form"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+  "zod": "For form schema validation"
+  "clsx": "For dynamic class name merging"
+  "tailwind-merge": "For merging Tailwind classes without conflicts"
+  "sonner": "For premium toast notifications"
+
+images:
+  - path: "artifacts/auwal-business/public/images/avatar.png"
+    description: "A futuristic, cinematic 3D portrait of a developer or AI entity, featuring glowing neon mint and purple accents, deep dark background, highly detailed, cyberpunk or sci-fi aesthetic, professional."
+    aspect_ratio: "1:1"
+  - path: "artifacts/auwal-business/public/images/hero-abstract.png"
+    description: "Abstract 3D glassmorphism shapes floating in deep space, bioluminescent neon green and cyan lighting, dark atmospheric cinematic background, 8k resolution, premium tech aesthetic."
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react
+  - Admin dashboard protected by a simple token check (frontend only simulation for now, validated against /api/admin/login)
+  - Dark mode is forced as default for the "Neural Dark" theme

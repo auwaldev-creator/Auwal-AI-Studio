@@ -3,13 +3,19 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Auwal Business Portfolio
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: chat
+    description: AI chat operations
+  - name: submissions
+    description: Client form submissions
+  - name: admin
+    description: Admin dashboard operations
 paths:
   /healthz:
     get:
@@ -24,6 +30,179 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /chat/message:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to AI assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessageResponse"
+        "429":
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /chat/proposal:
+    post:
+      operationId: generateProposal
+      tags: [chat]
+      summary: Generate a business proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalRequest"
+      responses:
+        "200":
+          description: Generated proposal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProposalResponse"
+
+  /submissions:
+    post:
+      operationId: createSubmission
+      tags: [submissions]
+      summary: Create a new client submission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubmissionRequest"
+      responses:
+        "201":
+          description: Submission created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+    get:
+      operationId: listSubmissions
+      tags: [submissions]
+      summary: List all submissions (admin)
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [new, in_review, contacted, completed]
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Submission"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /submissions/{id}:
+    get:
+      operationId: getSubmission
+      tags: [submissions]
+      summary: Get a single submission
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Submission details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+    patch:
+      operationId: updateSubmission
+      tags: [submissions]
+      summary: Update submission status
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSubmissionRequest"
+      responses:
+        "200":
+          description: Updated submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLoginResponse"
+        "401":
+          description: Invalid password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +213,263 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+
+    ChatMessageRequest:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+        sessionId:
+          type: string
+      required:
+        - messages
+
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+      required:
+        - role
+        - content
+
+    ChatMessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+      required:
+        - message
+
+    ProposalRequest:
+      type: object
+      properties:
+        businessName:
+          type: string
+        businessType:
+          type: string
+        description:
+          type: string
+        services:
+          type: array
+          items:
+            type: string
+        features:
+          type: array
+          items:
+            type: string
+        budget:
+          type: string
+        timeline:
+          type: string
+      required:
+        - businessName
+        - businessType
+        - description
+        - services
+
+    ProposalResponse:
+      type: object
+      properties:
+        proposal:
+          type: string
+        sections:
+          $ref: "#/components/schemas/ProposalSections"
+      required:
+        - proposal
+
+    ProposalSections:
+      type: object
+      properties:
+        executiveSummary:
+          type: string
+        recommendedPages:
+          type: array
+          items:
+            type: string
+        features:
+          type: array
+          items:
+            type: string
+        designNotes:
+          type: string
+        techStack:
+          type: array
+          items:
+            type: string
+        timeline:
+          type: string
+        nextSteps:
+          type: array
+          items:
+            type: string
+
+    CreateSubmissionRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        businessName:
+          type: string
+        businessType:
+          type: string
+        businessDescription:
+          type: string
+        services:
+          type: array
+          items:
+            type: string
+        features:
+          type: array
+          items:
+            type: string
+        budget:
+          type: string
+        timeline:
+          type: string
+        aiProposal:
+          type: string
+      required:
+        - fullName
+        - email
+        - businessName
+        - businessType
+        - businessDescription
+        - services
+
+    Submission:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        businessName:
+          type: string
+        businessType:
+          type: string
+        businessDescription:
+          type: string
+        services:
+          type: array
+          items:
+            type: string
+        features:
+          type: array
+          items:
+            type: string
+        budget:
+          type: string
+        timeline:
+          type: string
+        aiProposal:
+          type: string
+        status:
+          type: string
+          enum: [new, in_review, contacted, completed]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - email
+        - businessName
+        - businessType
+        - businessDescription
+        - services
+        - status
+        - createdAt
+
+    UpdateSubmissionRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [new, in_review, contacted, completed]
+
+    AdminLoginRequest:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+
+    AdminLoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        token:
+          type: string
+      required:
+        - success
+        - token
+
+    AdminStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        thisWeek:
+          type: integer
+        pending:
+          type: integer
+        completed:
+          type: integer
+        byType:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatEntry"
+        byBudget:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatEntry"
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/Submission"
+      required:
+        - total
+        - thisWeek
+        - pending
+        - completed
+
+    StatEntry:
+      type: object
+      properties:
+        label:
+          type: string
+        count:
+          type: integer
+      required:
+        - label
+        - count
