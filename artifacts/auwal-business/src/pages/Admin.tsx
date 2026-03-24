@@ -4,10 +4,11 @@ import { ParticleBackground } from "@/components/ParticleBackground";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Lock, LayoutDashboard, Users, LogOut, ArrowUpRight, Search, Menu, X, FileText } from "lucide-react";
+import { Lock, LayoutDashboard, Users, LogOut, ArrowUpRight, Search, Menu, X, FileText, Radio } from "lucide-react";
 import { toast } from "sonner";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import CvBuilder from "./admin/CvBuilder";
+import SocialManager from "./admin/SocialManager";
 
 function AdminLogin({ onLogin }: { onLogin: (token: string) => void }) {
   const [password, setPassword] = useState("");
@@ -78,15 +79,17 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const COLORS = ['#00ffcc', '#00c2ff', '#7b2fff', '#ff2cf7'];
 
   const navItems = [
-    { id: 'overview',  icon: <LayoutDashboard className="w-4 h-4" />, label: 'Overview' },
-    { id: 'requests',  icon: <Users className="w-4 h-4" />,           label: 'Client Requests' },
+    { id: 'overview',   icon: <LayoutDashboard className="w-4 h-4" />, label: 'Overview' },
+    { id: 'requests',   icon: <Users className="w-4 h-4" />,           label: 'Client Requests' },
     { id: 'cv-builder', icon: <FileText className="w-4 h-4" />,        label: 'CV Builder' },
+    { id: 'social',     icon: <Radio className="w-4 h-4" />,           label: 'Social AI' },
   ];
 
   const tabTitle: Record<string, string> = {
-    overview: "Overview",
-    requests: "Client Requests",
+    overview:   "Overview",
+    requests:   "Client Requests",
     "cv-builder": "CV Builder",
+    social:     "AI Social Media Command Center",
   };
 
   return (
@@ -166,8 +169,8 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         <main className="flex-1 overflow-hidden flex flex-col relative">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
-          {/* Header (hidden for CV Builder — it has its own chrome) */}
-          {activeTab !== "cv-builder" && (
+          {/* Header (hidden for full-bleed tabs that manage their own layout) */}
+          {activeTab !== "cv-builder" && activeTab !== "social" && (
             <div className="p-4 md:p-8 shrink-0 relative z-10">
               <h1 className="text-2xl md:text-3xl font-display font-bold">{tabTitle[activeTab]}</h1>
               <p className="text-muted-foreground text-sm">
@@ -176,7 +179,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
             </div>
           )}
 
-          <div className={`relative z-10 flex-1 overflow-hidden ${activeTab !== "cv-builder" ? "overflow-y-auto px-4 md:px-8 pb-24 md:pb-8" : ""}`}>
+          <div className={`relative z-10 flex-1 overflow-hidden ${activeTab !== "cv-builder" && activeTab !== "social" ? "overflow-y-auto px-4 md:px-8 pb-24 md:pb-8" : ""}`}>
             {/* ── Overview ── */}
             {activeTab === 'overview' && (
               <div className="space-y-4 md:space-y-6">
@@ -344,6 +347,9 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
 
             {/* ── CV Builder ── */}
             {activeTab === 'cv-builder' && <CvBuilder />}
+
+            {/* ── Social AI ── */}
+            {activeTab === 'social' && <SocialManager />}
           </div>
         </main>
       </div>
